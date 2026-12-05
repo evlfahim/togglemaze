@@ -1,4 +1,28 @@
-# dependencies and build output (rebuilt from the code, never committed)
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# Sentry's rules
 node_modules/
 dist/
 build/
@@ -10,7 +34,6 @@ target/
 __pycache__/
 .venv/
 *.tsbuildinfo
-# packaged apps and installers
 *.AppImage
 *.deb
 *.rpm
@@ -18,14 +41,11 @@ __pycache__/
 *.msi
 *.dmg
 *.vsix
-# local data, logs and secrets
 *.db
 *.db-wal
 *.db-shm
 *.sqlite
 *.sqlite3
-*.log
 .env
 .env.*
 !.env.example
-.DS_Store
