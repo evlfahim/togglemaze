@@ -1,5 +1,5 @@
-import type { Maze } from './maze'
-import { createRng, hashSeed, cellAt } from './maze'
+import type { Maze } from './maze.js'
+import { createRng, hashSeed, cellAt } from './maze.js'
 
 export type Dir = 'n' | 'e' | 's' | 'w'
 

@@ -5,14 +5,32 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && npm run build:core",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:core": "tsc -p tsconfig.core.json",
+    "prepack": "npm run build:core"
   },
   "devDependencies": {
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   },
-  "description": "Browser maze where feature flags are the core mechanic"
+  "description": "Browser maze where feature flags are the core mechanic",
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "dist/core",
+    "src/core"
+  ]
 }
