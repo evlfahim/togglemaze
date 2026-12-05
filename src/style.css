@@ -336,3 +336,14 @@ code {
 .flag-dot { width: 12px; height: 12px; border-radius: 50%; background: #ef4444; }
 .flag-btn.on .flag-dot { background: #22c55e; }
 .flag-state { font-family: var(--mono); font-size: 12px; color: var(--text); }
+
+.dpad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 48px); gap: 6px; justify-content: center; margin: 14px 0 4px; }
+.dpad-btn { font: inherit; font-size: 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--code-bg); color: var(--text-h); cursor: pointer; touch-action: manipulation; }
+.dpad-btn:hover { border-color: var(--accent-border); }
+.dpad-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+.cell { cursor: pointer; }
+.cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

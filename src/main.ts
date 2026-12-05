@@ -3,6 +3,7 @@ import { generateMaze } from './core/maze'
 import { generateFlags } from './core/flags'
 import type { GameState } from './core/game'
 import { createGame, move, toggleFlag, reset } from './core/game'
+import type { MoveDir } from './core/game'
 
 const SEED = 'togglemaze'
 const WIDTH = 12
@@ -29,7 +30,6 @@ function renderMaze(): SVGSVGElement {
   svg.setAttribute('role', 'img')
   svg.setAttribute('aria-label', `Maze ${maze.width} by ${maze.height}`)
 
-  // background cells
   for (const c of maze.cells) {
     const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
     rect.setAttribute('x', String(c.x * CELL))
@@ -37,10 +37,14 @@ function renderMaze(): SVGSVGElement {
     rect.setAttribute('width', String(CELL))
     rect.setAttribute('height', String(CELL))
     rect.setAttribute('class', 'cell')
+    rect.setAttribute('data-x', String(c.x))
+    rect.setAttribute('data-y', String(c.y))
+    rect.setAttribute('tabindex', '0')
+    rect.setAttribute('role', 'button')
+    rect.setAttribute('aria-label', `Cell ${c.x},${c.y}`)
     svg.appendChild(rect)
   }
 
-  // walls
   for (const c of maze.cells) {
     const x = c.x * CELL, y = c.y * CELL
     const add = (x1: number, y1: number, x2: number, y2: number) => {
@@ -55,7 +59,6 @@ function renderMaze(): SVGSVGElement {
     if (c.y === maze.height - 1 && c.walls.s) add(x, y + CELL, x + CELL, y + CELL)
     if (c.x === maze.width - 1 && c.walls.e) add(x + CELL, y, x + CELL, y + CELL)
   }
-  // interior south/east walls
   for (const c of maze.cells) {
     const x = c.x * CELL, y = c.y * CELL
     if (c.walls.s && c.y < maze.height - 1) {
@@ -74,7 +77,6 @@ function renderMaze(): SVGSVGElement {
     }
   }
 
-  // gates
   for (const g of state.flags.gates) {
     const x = g.x * CELL, y = g.y * CELL
     const on = state.flagState[g.id]
@@ -94,7 +96,6 @@ function renderMaze(): SVGSVGElement {
     svg.appendChild(line)
   }
 
-  // goal
   const goal = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
   goal.setAttribute('cx', String(state.maze.goal.x * CELL + CELL / 2))
   goal.setAttribute('cy', String(state.maze.goal.y * CELL + CELL / 2))
@@ -102,7 +103,6 @@ function renderMaze(): SVGSVGElement {
   goal.setAttribute('class', 'goal')
   svg.appendChild(goal)
 
-  // player
   const player = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
   player.setAttribute('cx', String(state.player.x * CELL + CELL / 2))
   player.setAttribute('cy', String(state.player.y * CELL + CELL / 2))
@@ -111,6 +111,15 @@ function renderMaze(): SVGSVGElement {
   svg.appendChild(player)
 
   return svg
+}
+
+function moveToward(x: number, y: number): void {
+  const dx = x - state.player.x
+  const dy = y - state.player.y
+  if (Math.abs(dx) + Math.abs(dy) !== 1) return
+  const dir: MoveDir = dx === 1 ? 'e' : dx === -1 ? 'w' : dy === 1 ? 's' : 'n'
+  state = move(state, dir)
+  render()
 }
 
 function render(): void {
@@ -132,8 +141,24 @@ function render(): void {
   main.appendChild(hud)
 
   const board = el('div', 'board')
-  board.appendChild(renderMaze())
+  const svg = renderMaze()
+  board.appendChild(svg)
   main.appendChild(board)
+
+  // D-pad for touch / click
+  const dpad = el('div', 'dpad')
+  const up = el('button', 'dpad-btn dpad-up', '▲')
+  const left = el('button', 'dpad-btn dpad-left', '◀')
+  const right = el('button', 'dpad-btn dpad-right', '▶')
+  const down = el('button', 'dpad-btn dpad-down', '▼')
+  up.setAttribute('aria-label', 'Move up'); left.setAttribute('aria-label', 'Move left')
+  right.setAttribute('aria-label', 'Move right'); down.setAttribute('aria-label', 'Move down')
+  up.addEventListener('click', () => { state = move(state, 'n'); render() })
+  down.addEventListener('click', () => { state = move(state, 's'); render() })
+  left.addEventListener('click', () => { state = move(state, 'w'); render() })
+  right.addEventListener('click', () => { state = move(state, 'e'); render() })
+  dpad.append(up, left, right, down)
+  main.appendChild(dpad)
 
   const panel = el('section', 'flag-panel')
   panel.appendChild(el('h2', undefined, 'Feature flags'))
@@ -152,7 +177,7 @@ function render(): void {
 
   app.appendChild(main)
 
-  // gate clicks
+  // gate clicks / keyboard
   app.querySelectorAll<SVGLineElement>('.gate').forEach(line => {
     const id = line.getAttribute('data-gate')!
     line.addEventListener('click', () => { state = toggleFlag(state, id); render() })
@@ -160,13 +185,41 @@ function render(): void {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); state = toggleFlag(state, id); render() }
     })
   })
+
+  // cell clicks: move toward adjacent cell
+  app.querySelectorAll<SVGRectElement>('.cell').forEach(rect => {
+    const x = Number(rect.getAttribute('data-x'))
+    const y = Number(rect.getAttribute('data-y'))
+    rect.addEventListener('click', () => moveToward(x, y))
+    rect.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); moveToward(x, y) }
+    })
+  })
+
+  // swipe on board
+  let touchStart: { x: number; y: number } | null = null
+  board.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0]
+    touchStart = { x: t.clientX, y: t.clientY }
+  }, { passive: true })
+  board.addEventListener('touchend', (e) => {
+    if (!touchStart) return
+    const t = e.changedTouches[0]
+    const dx = t.clientX - touchStart.x
+    const dy = t.clientY - touchStart.y
+    touchStart = null
+    if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return // tap, not swipe
+    const dir: MoveDir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'e' : 'w') : (dy > 0 ? 's' : 'n')
+    state = move(state, dir)
+    render()
+  }, { passive: true })
 }
 
-// keyboard controls (basic; step 6 expands)
 document.addEventListener('keydown', (e) => {
-  const map: Record<string, 'n' | 'e' | 's' | 'w'> = {
+  const map: Record<string, MoveDir> = {
     ArrowUp: 'n', ArrowRight: 'e', ArrowDown: 's', ArrowLeft: 'w',
     w: 'n', d: 'e', s: 's', a: 'w',
+    W: 'n', D: 'e', S: 's', A: 'w',
   }
   const dir = map[e.key]
   if (dir) { e.preventDefault(); state = move(state, dir); render() }

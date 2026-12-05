@@ -30,7 +30,7 @@ Keep src/core pure and dependency-free; export maze/flag/game APIs from package 
 - [x] 3. Add src/core/flags.ts for flag-gated paths; add tests and run npm test
 - [x] 4. Add src/core/game.ts state machine for move/toggle/win; add tests and run npm test
 - [x] 5. Build src/main.ts grid renderer and flag panel; run npm run dev
-- [ ] 6. Wire keyboard, click, and touch controls; verify movement and toggling in browser
+- [x] 6. Wire keyboard, click, and touch controls; verify movement and toggling in browser
 - [ ] 7. Add levels and shareable seed URL; add tests and run npm test
 - [ ] 8. Add move counter, win overlay, and replay; add tests and run npm test
 - [ ] 9. Add responsive layout, focus states, and reduced-motion support; manual browser check
