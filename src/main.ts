@@ -73,24 +73,6 @@ function renderMaze(): SVGSVGElement {
     if (c.y === maze.height - 1 && c.walls.s) add(x, y + CELL, x + CELL, y + CELL)
     if (c.x === maze.width - 1 && c.walls.e) add(x + CELL, y, x + CELL, y + CELL)
   }
-  for (const c of maze.cells) {
-    const x = c.x * CELL, y = c.y * CELL
-    if (c.walls.s && c.y < maze.height - 1) {
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line')
-      line.setAttribute('x1', String(x)); line.setAttribute('y1', String(y + CELL))
-      line.setAttribute('x2', String(x + CELL)); line.setAttribute('y2', String(y + CELL))
-      line.setAttribute('class', 'wall')
-      svg.appendChild(line)
-    }
-    if (c.walls.e && c.x < maze.width - 1) {
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line')
-      line.setAttribute('x1', String(x + CELL)); line.setAttribute('y1', String(y))
-      line.setAttribute('x2', String(x + CELL)); line.setAttribute('y2', String(y + CELL))
-      line.setAttribute('class', 'wall')
-      svg.appendChild(line)
-    }
-  }
-
   for (const g of state.flags.gates) {
     const x = g.x * CELL, y = g.y * CELL
     const on = state.flagState[g.id]
