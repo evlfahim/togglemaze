@@ -1,0 +1,1 @@
+- 2026-12-05 11:46 Step 1 done: Scaffolded Vite + TypeScript app (vanilla-ts template) into the repo, renamed package to togglemaze, added vitest, replaced placeholder main.ts with a minimal ToggleMaze shell, set title, added test script. npm install and npm test pass (1 smoke test, then removed), npm run build succeeds.
