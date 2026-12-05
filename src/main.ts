@@ -168,13 +168,30 @@ function render(): void {
   if (state.won) {
     const overlay = el('div', 'win-overlay')
     overlay.setAttribute('role', 'dialog')
+    overlay.setAttribute('aria-modal', 'true')
     overlay.setAttribute('aria-label', 'You win')
+    overlay.setAttribute('tabindex', '-1')
     overlay.appendChild(el('h2', 'win-title', 'You win!'))
     overlay.appendChild(el('p', 'win-moves', `Solved in ${state.moves} moves`))
     const again = el('button', 'win-replay', 'Play again')
-    again.addEventListener('click', () => { state = reset(state); render() })
+    again.addEventListener('click', () => {
+      state = reset(state)
+      render()
+      document.querySelector<HTMLButtonElement>('.replay')?.focus()
+    })
     overlay.appendChild(again)
+    // trap focus inside the dialog
+    overlay.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return
+      e.preventDefault()
+      const focusable: HTMLElement[] = [overlay, again]
+      const idx = focusable.indexOf(document.activeElement as HTMLElement)
+      const next = e.shiftKey ? (idx <= 0 ? focusable.length - 1 : idx - 1) : (idx === -1 || idx === focusable.length - 1 ? 0 : idx + 1)
+      focusable[next].focus()
+    })
     board.appendChild(overlay)
+    // move focus to the dialog when it appears
+    overlay.focus()
   }
   main.appendChild(board)
 
