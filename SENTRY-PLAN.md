@@ -36,4 +36,4 @@ Keep src/core pure and dependency-free; export maze/flag/game APIs from package 
 - [x] 9. Add responsive layout, focus states, and reduced-motion support; manual browser check
 - [x] 10. Export core as a plugin-ready module with package exports; run npm run build
 - [x] 11. Run full verification: npm test && npm run build
-- [ ] 12. Write README with how to run, test, and turn the core into a plugin
+- [x] 12. Write README with how to run, test, and turn the core into a plugin
