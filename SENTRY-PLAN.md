@@ -28,7 +28,7 @@ Keep src/core pure and dependency-free; export maze/flag/game APIs from package 
 - [x] 1. Scaffold Vite + TypeScript app and install Vitest; run npm install and npm test
 - [x] 2. Add src/core/maze.ts with seeded maze generation; add tests and run npm test
 - [x] 3. Add src/core/flags.ts for flag-gated paths; add tests and run npm test
-- [ ] 4. Add src/core/game.ts state machine for move/toggle/win; add tests and run npm test
+- [x] 4. Add src/core/game.ts state machine for move/toggle/win; add tests and run npm test
 - [ ] 5. Build src/main.ts grid renderer and flag panel; run npm run dev
 - [ ] 6. Wire keyboard, click, and touch controls; verify movement and toggling in browser
 - [ ] 7. Add levels and shareable seed URL; add tests and run npm test
