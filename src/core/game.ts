@@ -1,5 +1,7 @@
-import { Maze, cellAt } from './maze'
-import { FlagSet, FlagState, initialFlagState, isConnectedWithFlags, gateBetween } from './flags'
+import type { Maze } from './maze'
+import { cellAt } from './maze'
+import type { FlagSet, FlagState } from './flags'
+import { initialFlagState, isConnectedWithFlags, gateBetween } from './flags'
 
 export type MoveDir = 'n' | 'e' | 's' | 'w'
 
