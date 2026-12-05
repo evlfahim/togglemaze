@@ -181,6 +181,17 @@ function render(): void {
   const board = el('div', 'board')
   const svg = renderMaze()
   board.appendChild(svg)
+  if (state.won) {
+    const overlay = el('div', 'win-overlay')
+    overlay.setAttribute('role', 'dialog')
+    overlay.setAttribute('aria-label', 'You win')
+    overlay.appendChild(el('h2', 'win-title', 'You win!'))
+    overlay.appendChild(el('p', 'win-moves', `Solved in ${state.moves} moves`))
+    const again = el('button', 'win-replay', 'Play again')
+    again.addEventListener('click', () => { state = reset(state); render() })
+    overlay.appendChild(again)
+    board.appendChild(overlay)
+  }
   main.appendChild(board)
 
   // D-pad for touch / click

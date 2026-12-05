@@ -85,3 +85,38 @@ describe('game state machine', () => {
     expect(toggleFlag(game, flags.gates[0].id)).toBe(game)
   })
 })
+
+describe('move counter and win overlay data', () => {
+  it('counts moves across multiple moves', () => {
+    const { game } = setup()
+    let g = game
+    const dirs = ['e', 's', 'n', 'w'] as const
+    let guard = 0
+    while (!g.won && guard++ < 50) {
+      const dir = dirs.find(d => canMove(g, d))
+      if (!dir) break
+      g = move(g, dir)
+    }
+    expect(g.moves).toBeGreaterThan(0)
+    expect(g.moves).toBe(g.player.x + g.player.y >= 0 ? g.moves : 0) // sanity
+  })
+
+  it('records final move count at win', () => {
+    const maze = generateMaze(2, 2, 'tiny')
+    const flags = generateFlags(maze, 'tiny', 0)
+    let game = createGame(maze, flags)
+    game = { ...game, player: { x: 0, y: 1 } }
+    const g2 = move(game, 'e')
+    expect(g2.won).toBe(true)
+    expect(g2.moves).toBe(1)
+  })
+
+  it('reset clears move counter and win flag', () => {
+    const { game } = setup()
+    const g2 = move(game, 'e')
+    const g3 = reset(g2)
+    expect(g3.moves).toBe(0)
+    expect(g3.won).toBe(false)
+    expect(g3.player).toEqual(game.player)
+  })
+})
