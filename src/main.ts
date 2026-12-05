@@ -1,19 +1,33 @@
 import './style.css'
 import { generateMaze } from './core/maze'
 import { generateFlags } from './core/flags'
+import { LEVELS, getLevel, parseSeedFromUrl, buildShareUrl } from './core/levels'
 import type { GameState } from './core/game'
 import { createGame, move, toggleFlag, reset } from './core/game'
 import type { MoveDir } from './core/game'
 
-const SEED = 'togglemaze'
-const WIDTH = 12
-const HEIGHT = 12
-const FLAG_COUNT = 5
 const CELL = 40
 
-const maze = generateMaze(WIDTH, HEIGHT, SEED)
-const flags = generateFlags(maze, SEED, FLAG_COUNT)
-let state: GameState = createGame(maze, flags)
+const urlParams = parseSeedFromUrl(window.location.href)
+const initialLevel = (urlParams.level && getLevel(urlParams.level)) || getLevel('medium')!
+const initialSeed = urlParams.seed ?? initialLevel.seed
+
+let currentLevelId = initialLevel.id
+let currentSeed = initialSeed
+
+function newGame(levelId: string, seed: string): GameState {
+  const level = getLevel(levelId) ?? getLevel('medium')!
+  const maze = generateMaze(level.width, level.height, seed)
+  const flags = generateFlags(maze, seed, level.flagCount)
+  return createGame(maze, flags)
+}
+
+let state: GameState = newGame(currentLevelId, currentSeed)
+
+function syncUrl(): void {
+  const url = buildShareUrl(window.location.href.split('?')[0], currentLevelId, currentSeed)
+  window.history.replaceState(null, '', url)
+}
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag)
@@ -139,6 +153,30 @@ function render(): void {
   replay.addEventListener('click', () => { state = reset(state); render() })
   hud.appendChild(replay)
   main.appendChild(hud)
+
+  const levelBar = el('div', 'level-bar')
+  levelBar.appendChild(el('span', 'level-label', 'Level:'))
+  for (const lvl of LEVELS) {
+    const btn = el('button', `level-btn ${lvl.id === currentLevelId ? 'active' : ''}`, lvl.name)
+    btn.setAttribute('aria-pressed', String(lvl.id === currentLevelId))
+    btn.addEventListener('click', () => {
+      currentLevelId = lvl.id
+      currentSeed = lvl.seed
+      state = newGame(currentLevelId, currentSeed)
+      syncUrl()
+      render()
+    })
+    levelBar.appendChild(btn)
+  }
+  const share = el('button', 'share', 'Share')
+  share.addEventListener('click', async () => {
+    syncUrl()
+    try { await navigator.clipboard.writeText(window.location.href) } catch { /* ignore */ }
+    share.textContent = 'Copied!'
+    setTimeout(() => render(), 1200)
+  })
+  levelBar.appendChild(share)
+  main.appendChild(levelBar)
 
   const board = el('div', 'board')
   const svg = renderMaze()

@@ -347,3 +347,10 @@ code {
 .dpad-right { grid-column: 3; grid-row: 2; }
 .cell { cursor: pointer; }
 .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.level-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.level-label { font-size: 0.85rem; opacity: 0.8; }
+.level-btn { padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background: #1c1c22; color: #eee; cursor: pointer; font-size: 0.85rem; }
+.level-btn.active { background: #2d6cdf; border-color: #2d6cdf; }
+.level-btn:focus-visible, .share:focus-visible { outline: 2px solid #ffd166; outline-offset: 2px; }
+.share { margin-left: auto; padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background: #1c1c22; color: #eee; cursor: pointer; font-size: 0.85rem; }
