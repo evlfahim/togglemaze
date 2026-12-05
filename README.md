@@ -36,6 +36,8 @@ test/          Vitest unit tests for core logic
 The core is a pure ESM module with no DOM or app dependencies. It is exported from the package entry (`dist/core/index.js` + `.d.ts`).
 
 ```ts
+// The package is private and not yet published to npm, so install it from a
+// tarball (see below) or import the built files directly.
 import {
   generateMaze, generateFlags, createGame,
   move, toggleFlag, reset, isAtGoal,
@@ -51,7 +53,7 @@ state = toggleFlag(state, 'flag-1')
 
 Options:
 
-- **npm module** — `npm install togglemaze` (or `npm pack` and install the tarball); import from `togglemaze` or `togglemaze/core`.
+- **npm module** — the package is `private: true` and not yet published to the npm registry, so `npm install togglemaze` will not resolve from the public registry today. Instead, run `npm pack` in this repo and install the resulting tarball (e.g. `npm install ./togglemaze-0.1.0.tgz`); then import from `togglemaze` or `togglemaze/core`. Once published, the plain `npm install togglemaze` form will work.
 - **Browser plugin / embedded widget** — load `dist/core/index.js` as an ES module in any page; it has no imports beyond Node/browser built-ins, so it works in a plain `<script type="module">` context.
 - **Custom UI** — keep `src/core` untouched and render your own UI from `GameState` (`player`, `flagState`, `moves`, `won`).
 

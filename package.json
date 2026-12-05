@@ -31,6 +31,8 @@
   },
   "files": [
     "dist/core",
-    "src/core"
+    "src/core",
+    "README.md",
+    "LICENSE"
   ]
 }

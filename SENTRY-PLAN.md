@@ -40,4 +40,4 @@ Keep src/core pure and dependency-free; export maze/flag/game APIs from package 
 - [x] 13. Add an automated test asserting each level is solvable with flags ON (and blocked with flags OFF)
 - [x] 14. Remove the invalid `aria-live` CSS rule in style.css and dedupe the double-drawn interior walls in renderMaze
 - [x] 15. Move focus to the win overlay dialog and trap/restore focus when it appears
-- [ ] 16. Fix README plugin-install claims (note package is private/unpublished) and add README/LICENSE to the npm pack files
+- [x] 16. Fix README plugin-install claims (note package is private/unpublished) and add README/LICENSE to the npm pack files
