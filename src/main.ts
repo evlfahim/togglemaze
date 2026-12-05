@@ -148,7 +148,9 @@ function render(): void {
 
   const hud = el('div', 'hud')
   hud.appendChild(el('span', 'moves', `Moves: ${state.moves}`))
-  hud.appendChild(el('span', 'status', state.won ? 'You win!' : 'Reach the flag'))
+  const status = el('span', 'status', state.won ? 'You win!' : 'Reach the flag')
+  status.setAttribute('aria-live', 'polite')
+  hud.appendChild(status)
   const replay = el('button', 'replay', 'Replay')
   replay.addEventListener('click', () => { state = reset(state); render() })
   hud.appendChild(replay)

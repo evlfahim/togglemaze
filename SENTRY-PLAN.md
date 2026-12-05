@@ -33,7 +33,7 @@ Keep src/core pure and dependency-free; export maze/flag/game APIs from package 
 - [x] 6. Wire keyboard, click, and touch controls; verify movement and toggling in browser
 - [x] 7. Add levels and shareable seed URL; add tests and run npm test
 - [x] 8. Add move counter, win overlay, and replay; add tests and run npm test
-- [ ] 9. Add responsive layout, focus states, and reduced-motion support; manual browser check
+- [x] 9. Add responsive layout, focus states, and reduced-motion support; manual browser check
 - [ ] 10. Export core as a plugin-ready module with package exports; run npm run build
 - [ ] 11. Run full verification: npm test && npm run build
 - [ ] 12. Write README with how to run, test, and turn the core into a plugin

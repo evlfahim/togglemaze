@@ -368,3 +368,39 @@ code {
   border: none; background: var(--accent); color: #fff; font-weight: 600;
 }
 .win-replay:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Responsive + accessibility */
+@media (max-width: 640px) {
+  .app { padding: 16px 10px 32px; }
+  .header h1 { font-size: 28px; }
+  .tagline { font-size: 0.9rem; }
+  .hud { flex-wrap: wrap; gap: 8px; }
+  .maze-svg { width: min(96vw, 560px); }
+  .dpad { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 52px); }
+  .flag-btn { flex: 1 1 140px; justify-content: center; }
+  .level-bar { justify-content: center; }
+  .share { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-contrast: more) {
+  :root { --border: #888; --text: #333; --text-h: #000; }
+  .wall { stroke-width: 4; }
+  .gate { stroke-width: 8; }
+}
+
+.status { aria-live: polite; }
